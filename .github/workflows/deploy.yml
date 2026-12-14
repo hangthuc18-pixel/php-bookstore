@@ -1,0 +1,22 @@
+name: Auto Deploy PHP Bookstore
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  ftp-deploy:
+    name: Deploy to PHP Hosting
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lay ma nguon tu GitHub
+        uses: actions/checkout@v4
+
+      - name: Dong bo file len Hosting qua FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /htdocs/
